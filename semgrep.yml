@@ -1,0 +1,26 @@
+rules:
+  - id: nodejs-dangerous-eval
+    message: User-controlled data reaches eval(). Avoid eval and use a safe parser.
+    severity: ERROR
+    languages: [javascript]
+    patterns:
+      - pattern: eval($X)
+
+  - id: nodejs-command-injection
+    message: Possible command injection caused by string concatenation passed to exec().
+    severity: ERROR
+    languages: [javascript]
+    patterns:
+      - pattern: exec($A + $B, ...)
+
+  - id: sql-query-string-concatenation
+    message: SQL statement is assembled using string concatenation. Use parameters.
+    severity: ERROR
+    languages: [javascript]
+    pattern-regex: 'SELECT \* FROM users WHERE username=.*\+'
+
+  - id: hardcoded-jwt-secret
+    message: A JWT secret appears to be hardcoded. Load it from a secret manager or environment variable.
+    severity: WARNING
+    languages: [javascript]
+    pattern-regex: 'JWT_SECRET\s*=\s*["''][^"'']+["'']'

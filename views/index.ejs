@@ -1,0 +1,16 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title><%= title %></title><link rel="stylesheet" href="/style.css"></head>
+<body><main class="container">
+<h1><%= title %></h1>
+<p class="warning">Training application. Run only on a lab VM; never expose it publicly.</p>
+<div class="grid">
+<section class="card"><h2>1. Simulated SQL Injection</h2>
+<form action="/users" method="get"><input name="username" placeholder="Try: adarsh"><button>Search</button></form>
+<p>Injection payload: <code>' OR '1'='1</code></p></section>
+<section class="card"><h2>2. Unsafe Calculator</h2>
+<form action="/calculate" method="post"><input name="expression" value="10 + 20"><button>Calculate</button></form></section>
+<section class="card"><h2>3. Command Injection Pattern</h2>
+<form action="/lookup" method="post"><input name="host" value="localhost"><button>Lookup</button></form>
+<p>For safety, demonstrate scanning rather than hostile commands.</p></section>
+<section class="card"><h2>4. Broken Access Control</h2><a class="button" href="/admin">Open Admin Page</a></section>
+</div></main></body></html>
